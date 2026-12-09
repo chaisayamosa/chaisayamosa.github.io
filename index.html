@@ -42,3 +42,19 @@ body_class: home
     {% endfor %}
   </div>
 </section>
+
+<section class="portrait-teaser" aria-labelledby="portraits-title">
+  <div class="selected__head">
+    <h2 class="section-title" id="portraits-title">Latest <i>Portraits</i></h2>
+    <a class="link-arrow" href="{{ '/portraits/' | relative_url }}">All portraits &rarr;</a>
+  </div>
+  <div class="teaser-grid">
+    {% assign all = site.series | sort: "order" %}
+    {% for s in all limit: 4 %}
+    <a class="teaser reveal{% if forloop.first %} teaser--big{% endif %}" href="{{ s.url | relative_url }}" style="--d:{{ forloop.index0 | times: 0.08 }}s">
+      <img src="{{ s.cover | append: '-sm.jpg' | relative_url }}" alt="" loading="lazy">
+      <span class="teaser__title"><i>{{ s.title }}</i></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

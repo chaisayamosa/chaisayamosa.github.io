@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="series">
+  <header class="series__header">
+    <a class="project__back" href="{{ '/portraits/' | relative_url }}">&larr; All portraits</a>
+    <h1 class="project__title rise">{{ page.title }}</h1>
+    <p class="project__count">{{ page.blurb }}</p>
+    {% if page.credit %}<p class="series__credit">{{ page.credit }}</p>{% endif %}
+  </header>
+  <div class="gallery" data-lightbox>
+    {% for ph in page.photos %}
+    <a class="gallery__item reveal" href="{{ ph.src | append: '.jpg' | relative_url }}" style="--d:{{ forloop.index0 | modulo: 3 | times: 0.08 }}s">
+      <img src="{{ ph.src | append: '-sm.jpg' | relative_url }}" width="{{ ph.w }}" height="{{ ph.h }}" alt="{{ page.title | escape }}, photo {{ forloop.index }} of {{ page.photos.size }}" loading="lazy">
+    </a>
+    {% endfor %}
+  </div>
+  {% assign all = site.series | sort: "order" %}
+  {% for p in all %}{% if p.url == page.url %}{% assign ni = forloop.index0 | plus: 1 %}{% assign next = all[ni] | default: all[0] %}{% endif %}{% endfor %}
+  <nav class="project__next"><a href="{{ next.url | relative_url }}">Next: {{ next.title }} &rarr;</a></nav>
+</article>

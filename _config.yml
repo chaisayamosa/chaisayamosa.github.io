@@ -34,10 +34,15 @@ collections:
   projects:
     output: true
     permalink: /films/:name/
+  series:
+    output: true
+    permalink: /portraits/:name/
 
 defaults:
   - scope: { path: "", type: projects }
     values: { layout: project }
+  - scope: { path: "", type: series }
+    values: { layout: series }
 
 markdown: kramdown
 exclude: [README.md, Gemfile, Gemfile.lock, vendor, scripts]
