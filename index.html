@@ -1,0 +1,20 @@
+---
+layout: default
+header_overlay: true
+body_class: home
+---
+<section class="hero">
+  <picture>
+    <source media="(max-width: 900px)" srcset="{{ '/assets/img/site/hero-1200.jpg' | relative_url }}">
+    <img class="hero__img" src="{{ '/assets/img/site/hero.jpg' | relative_url }}" alt="A woman in a white satin gown sitting on a dark horse at the beach" width="2400" height="1600" fetchpriority="high">
+  </picture>
+  <h1 class="hero__title"><a href="{{ site.contact.instagram }}" target="_blank" rel="noopener"><i>chai</i>Sayam<i>osa</i></a></h1>
+  <p class="hero__note">Some of these are low quality because my hard drive chose corruption.</p>
+</section>
+
+<section class="services" aria-labelledby="services-title">
+  <h2 class="section-title" id="services-title">Creative <i>Services</i></h2>
+  <ul class="services__list">
+    {% for s in site.services %}<li>{{ s }}</li>{% endfor %}
+  </ul>
+</section>

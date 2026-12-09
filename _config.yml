@@ -1,0 +1,32 @@
+title: chaiSayamosa
+description: Sayam Soni — video production, photography, videography and art direction.
+author: Sayam Soni
+url: "https://chaisayamosa.github.io"
+baseurl: ""
+
+contact:
+  email: sayamsoni2004@gmail.com
+  phone: "+91 8000115477"
+  phone_link: "+918000115477"
+  whatsapp: "https://wa.me/918000115477"
+  instagram: "https://www.instagram.com/chaisayamosa/"
+  behance: "https://www.behance.net/sayamsoni"
+
+services:
+  - Video Production
+  - Photography
+  - Videography
+  - Art Direction
+
+# Each file in _projects/ becomes a page at /films/<file-name>/
+collections:
+  projects:
+    output: true
+    permalink: /films/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, scripts]

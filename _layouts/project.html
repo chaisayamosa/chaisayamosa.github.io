@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="project">
+  <header class="project__header">
+    <a class="project__back" href="{{ '/films/' | relative_url }}">&larr; All films</a>
+    <h1 class="section-title">{{ page.title }}</h1>
+    {% if page.client or page.year %}<p class="project__meta">{{ page.client }}{% if page.client and page.year %} · {% endif %}{{ page.year }}</p>{% endif %}
+    {% if content != "" %}<div class="project__body">{{ content }}</div>{% endif %}
+  </header>
+  <div class="project__videos">
+    {% for v in page.videos %}{% include video.html video=v index=forloop.index %}{% endfor %}
+  </div>
+  {% if page.photos %}
+  <div class="project__photos">
+    {% for p in page.photos %}<img src="{{ p | relative_url }}" alt="{{ page.title | escape }} photo {{ forloop.index }}" loading="lazy">{% endfor %}
+  </div>
+  {% endif %}
+  {% assign projects = site.projects | sort: "order" %}
+  {% for p in projects %}{% if p.url == page.url %}
+    {% assign ni = forloop.index0 | plus: 1 %}{% assign next = projects[ni] | default: projects[0] %}
+  {% endif %}{% endfor %}
+  <nav class="project__next"><a href="{{ next.url | relative_url }}">Next: {{ next.title }} &rarr;</a></nav>
+</article>

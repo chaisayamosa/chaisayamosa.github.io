@@ -1,0 +1,17 @@
+{% comment %} One video. Fields: title, vimeo | youtube | file (+ poster), ratio (vertical | wide | 4:3) {% endcomment %}
+{% assign v = include.video %}
+{% assign ratio = v.ratio | default: "vertical" %}
+<figure class="video video--{{ ratio | replace: ':', 'x' }}">
+  <figcaption>{{ include.index }}) {{ v.title }}</figcaption>
+  <div class="video__frame">
+    {% if v.vimeo %}
+      <iframe src="https://player.vimeo.com/video/{{ v.vimeo }}?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="{{ v.title | escape }}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    {% elsif v.youtube %}
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube }}?rel=0" title="{{ v.title | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    {% elsif v.file %}
+      <video controls playsinline preload="metadata"{% if v.poster %} poster="{{ v.poster | relative_url }}"{% endif %}>
+        <source src="{{ v.file | relative_url }}" type="video/mp4">
+      </video>
+    {% endif %}
+  </div>
+</figure>

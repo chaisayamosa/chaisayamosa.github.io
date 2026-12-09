@@ -1,0 +1,16 @@
+---
+layout: default
+title: Films
+---
+<section class="page">
+  <h1 class="section-title">Latest <i>Films</i></h1>
+  <div class="tiles">
+    {% assign projects = site.projects | sort: "order" %}
+    {% for p in projects %}
+    <a class="tile{% if p.size == 'large' %} tile--large{% endif %}" href="{{ p.url | relative_url }}">
+      <img src="{{ p.cover | relative_url }}" alt="" loading="{% if forloop.index < 6 %}eager{% else %}lazy{% endif %}">
+      <span class="tile__title">{{ p.title }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

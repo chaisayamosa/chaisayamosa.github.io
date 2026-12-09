@@ -1,0 +1,19 @@
+<header class="site-header{% if include.overlay %} site-header--overlay{% endif %}">
+  <a class="site-header__name" href="{{ '/' | relative_url }}">Sayam Soni</a>
+  <nav class="site-header__nav" aria-label="Main">
+    <a href="{{ '/portraits/' | relative_url }}"{% if page.url contains '/portraits/' %} aria-current="page"{% endif %}>Portraits</a>
+    <a href="{{ '/films/' | relative_url }}"{% if page.url contains '/films/' %} aria-current="page"{% endif %}>Films</a>
+  </nav>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</header>
+<div class="site-menu" id="site-menu" hidden>
+  <div class="site-menu__backdrop" data-menu-close></div>
+  <div class="site-menu__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="site-menu__close" type="button" data-menu-close aria-label="Close menu">&times;</button>
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/portraits/' | relative_url }}">Portraits</a>
+    <a href="{{ '/films/' | relative_url }}">Films</a>
+  </div>
+</div>
