@@ -7,7 +7,7 @@ title: Films
   <div class="tiles">
     {% assign projects = site.projects | sort: "order" %}
     {% for p in projects %}
-    <a class="tile{% if p.size == 'large' %} tile--large{% endif %}" href="{{ p.url | relative_url }}">
+    <a class="tile reveal{% if p.size == 'large' %} tile--large{% endif %}" href="{{ p.url | relative_url }}" style="--d:{{ forloop.index0 | modulo: 4 | times: 0.07 }}s">
       <img src="{{ p.cover | relative_url }}" alt="" loading="{% if forloop.index < 6 %}eager{% else %}lazy{% endif %}">
       <span class="tile__title">{{ p.title }}</span>
     </a>

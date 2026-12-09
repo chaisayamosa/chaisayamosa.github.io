@@ -8,8 +8,8 @@ body_class: home
     <source media="(max-width: 900px)" srcset="{{ '/assets/img/site/hero-1200.jpg' | relative_url }}">
     <img class="hero__img" src="{{ '/assets/img/site/hero.jpg' | relative_url }}" alt="A woman in a white satin gown sitting on a dark horse at the beach" width="2400" height="1600" fetchpriority="high">
   </picture>
-  <h1 class="hero__title"><a href="{{ site.contact.instagram }}" target="_blank" rel="noopener"><i>chai</i>Sayam<i>osa</i></a></h1>
-  <p class="hero__note">Some of these are low quality because my hard drive chose corruption.</p>
+  <h1 class="hero__title"><a href="{{ site.contact.instagram }}" target="_blank" rel="noopener"><span class="rise"><i>chai</i></span><span class="rise" style="--d:.12s">Sayam</span><span class="rise" style="--d:.24s"><i>osa</i></span></a></h1>
+  <p class="hero__note rise" style="--d:.5s">Some of these are low quality because my hard drive chose corruption.</p>
 </section>
 
 <section class="services" aria-labelledby="services-title">
@@ -17,4 +17,28 @@ body_class: home
   <ul class="services__list">
     {% for s in site.services %}<li>{{ s }}</li>{% endfor %}
   </ul>
+</section>
+
+<div class="marquee" aria-label="Clients and collaborators">
+  <div class="marquee__track">
+    {% for n in (1..2) %}<span aria-hidden="{% if n == 2 %}true{% else %}false{% endif %}">{% for c in site.clients %}{{ c }} <i>&amp;</i> {% endfor %}</span>{% endfor %}
+  </div>
+</div>
+
+<section class="selected" aria-labelledby="selected-title">
+  <div class="selected__head">
+    <h2 class="section-title" id="selected-title">Selected <i>Films</i></h2>
+    <a class="link-arrow" href="{{ '/films/' | relative_url }}">All films &rarr;</a>
+  </div>
+  <div class="strip" tabindex="0" aria-label="Selected films, scroll sideways">
+    {% assign projects = site.projects | sort: "order" %}
+    {% for p in projects %}
+    <a class="strip__item reveal" style="--d:{{ forloop.index0 | times: 0.06 }}s" href="{{ p.url | relative_url }}">
+      <span class="strip__img"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></span>
+      <span class="strip__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="strip__title">{{ p.title }}</span>
+      <span class="strip__count">{{ p.videos.size }} film{% if p.videos.size != 1 %}s{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
 </section>

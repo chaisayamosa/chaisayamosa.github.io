@@ -1,7 +1,7 @@
 {% comment %} One video. Fields: title, vimeo | youtube | file (+ poster), ratio (vertical | wide | 4:3) {% endcomment %}
 {% assign v = include.video %}
 {% assign ratio = v.ratio | default: "vertical" %}
-<figure class="video video--{{ ratio | replace: ':', 'x' }}">
+<figure class="reveal video video--{{ ratio | replace: ':', 'x' }}">
   <figcaption>{{ include.index }}) {{ v.title }}</figcaption>
   <div class="video__frame">
     {% if v.vimeo %}

@@ -4,7 +4,8 @@ layout: default
 <article class="project">
   <header class="project__header">
     <a class="project__back" href="{{ '/films/' | relative_url }}">&larr; All films</a>
-    <h1 class="section-title">{{ page.title }}</h1>
+    <h1 class="project__title rise">{{ page.title }}</h1>
+    <p class="project__count">{{ page.videos.size }} film{% if page.videos.size != 1 %}s{% endif %}</p>
     {% if page.client or page.year %}<p class="project__meta">{{ page.client }}{% if page.client and page.year %} · {% endif %}{{ page.year }}</p>{% endif %}
     {% if content != "" %}<div class="project__body">{{ content }}</div>{% endif %}
   </header>
@@ -13,7 +14,7 @@ layout: default
   </div>
   {% if page.photos %}
   <div class="project__photos">
-    {% for p in page.photos %}<img src="{{ p | relative_url }}" alt="{{ page.title | escape }} photo {{ forloop.index }}" loading="lazy">{% endfor %}
+    {% for p in page.photos %}<img class="reveal" src="{{ p | relative_url }}" alt="{{ page.title | escape }} photo {{ forloop.index }}" loading="lazy">{% endfor %}
   </div>
   {% endif %}
   {% assign projects = site.projects | sort: "order" %}

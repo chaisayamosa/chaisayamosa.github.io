@@ -7,7 +7,7 @@ title: Portraits
   {% assign photos = site.static_files | where_exp: "f", "f.path contains '/assets/img/portraits/'" %}
   {% if photos.size > 0 %}
   <div class="portraits">
-    {% for f in photos %}<img src="{{ f.path | relative_url }}" alt="Portrait {{ forloop.index }}" loading="lazy">{% endfor %}
+    {% for f in photos %}<img class="reveal" src="{{ f.path | relative_url }}" alt="Portrait {{ forloop.index }}" loading="lazy">{% endfor %}
   </div>
   {% else %}
   <p class="empty">New portraits are on their way. Meanwhile, see more on <a href="{{ site.contact.instagram }}" target="_blank" rel="noopener">Instagram</a>.</p>
