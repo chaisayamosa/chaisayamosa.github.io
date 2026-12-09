@@ -1,7 +1,7 @@
 ---
 title: "Garden Hour"
 order: 7
-cover: /assets/img/portraits/garden-hour/garden-hour-05
+cover: /assets/img/portraits/garden-hour/garden-hour-01
 blurb: "A pink corset in the trees at golden hour."
 photos:
   - { src: /assets/img/portraits/garden-hour/garden-hour-01, w: 640, h: 800 }

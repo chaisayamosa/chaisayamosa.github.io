@@ -1,7 +1,7 @@
 ---
 title: "The Dabba Route"
 order: 4
-cover: /assets/img/portraits/dabba-route/dabba-route-01
+cover: /assets/img/portraits/dabba-route/dabba-route-07
 blurb: "In Mumbai, even a dabba has a route to follow."
 credit: "Styling: @yuktii_jn"
 photos:

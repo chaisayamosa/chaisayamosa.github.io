@@ -1,7 +1,7 @@
 ---
 title: "Salt & Saddle"
 order: 2
-cover: /assets/img/portraits/salt-and-saddle/salt-and-saddle-05
+cover: /assets/img/portraits/salt-and-saddle/salt-and-saddle-03
 blurb: "A white gown, a dark horse and an open beach."
 photos:
   - { src: /assets/img/portraits/salt-and-saddle/salt-and-saddle-01, w: 800, h: 533 }

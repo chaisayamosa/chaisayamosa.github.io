@@ -1,7 +1,7 @@
 ---
 title: "Terracotta"
 order: 5
-cover: /assets/img/portraits/terracotta/terracotta-04
+cover: /assets/img/portraits/terracotta/terracotta-09
 blurb: "Handwoven shirts, bare branches and warm paper light."
 photos:
   - { src: /assets/img/portraits/terracotta/terracotta-01, w: 640, h: 800 }

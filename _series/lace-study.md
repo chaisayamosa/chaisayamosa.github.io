@@ -1,7 +1,7 @@
 ---
 title: "Lace Study"
 order: 3
-cover: /assets/img/portraits/lace-study/lace-study-09
+cover: /assets/img/portraits/lace-study/lace-study-01
 blurb: "Lace, fishnet and a single hard light in the studio."
 photos:
   - { src: /assets/img/portraits/lace-study/lace-study-01, w: 640, h: 800 }

@@ -1,7 +1,7 @@
 ---
 title: "Monochrome Thread"
 order: 6
-cover: /assets/img/portraits/monochrome-thread/monochrome-thread-04
+cover: /assets/img/portraits/monochrome-thread/monochrome-thread-01
 blurb: "Black embroidery on white, shot against grey and green."
 photos:
   - { src: /assets/img/portraits/monochrome-thread/monochrome-thread-01, w: 640, h: 800 }
