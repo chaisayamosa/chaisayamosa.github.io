@@ -66,7 +66,7 @@
     var pre = new Image(); pre.src = items[(i + 1) % items.length].href;
   }
   function open(list, n) { items = list; last = document.activeElement; box.hidden = false; document.body.style.overflow = 'hidden'; show(n); box.querySelector('.lightbox__close').focus(); }
-  function close() { box.hidden = true; document.body.style.overflow = ''; img.src = ''; if (last) last.focus(); }
+  function close() { box.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); if (last) last.focus(); }
   galleries.forEach(function (g) {
     var list = Array.prototype.slice.call(g.querySelectorAll('a'));
     list.forEach(function (a, n) { a.addEventListener('click', function (e) { e.preventDefault(); open(list, n); }); });

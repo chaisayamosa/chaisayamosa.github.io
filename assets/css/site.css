@@ -275,3 +275,19 @@ i { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .lightbox__close { position: absolute; top: 12px; right: 12px; }
 .lightbox__count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #bbb; font-size: 13px; }
 @media (max-width: 600px) { .lightbox { grid-template-columns: 44px 1fr 44px; } }
+
+/* ---------- Tap targets (audit) ---------- */
+.site-header__name, .site-header__nav a, .project__back, .project__next a, .link-arrow,
+.site-footer__contact a, .site-footer__brand a, .empty a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.site-header__name { justify-self: start; }
+.project__back { margin-bottom: 4px; }
+.site-footer__contact { gap: 0; }
+@media (pointer: coarse) {
+  .site-footer__social a { width: 44px; height: 44px; }
+}
+@media (max-width: 700px) {
+  .hero__title { text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .hero__note { text-shadow: 0 1px 12px rgba(0,0,0,.35); color: #fff; }
+}

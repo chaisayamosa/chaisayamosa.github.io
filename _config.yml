@@ -45,4 +45,6 @@ defaults:
     values: { layout: series }
 
 markdown: kramdown
+plugins:
+  - jekyll-sitemap
 exclude: [README.md, Gemfile, Gemfile.lock, vendor, scripts]
