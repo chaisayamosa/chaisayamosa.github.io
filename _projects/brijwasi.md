@@ -1,5 +1,6 @@
 ---
 title: Brijwasi
+category: brand
 order: 3
 cover: /assets/img/films/brijwasi.jpg
 videos:

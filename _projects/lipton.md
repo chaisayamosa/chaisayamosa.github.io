@@ -1,5 +1,6 @@
 ---
 title: Lipton
+category: brand
 order: 6
 size: large
 cover: /assets/img/films/lipton.jpg

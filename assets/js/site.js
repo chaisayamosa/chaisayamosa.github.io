@@ -85,3 +85,16 @@
   box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
 })();
+
+(function () {
+  var grid = document.querySelector('.work-grid');
+  if (!grid) return;
+  var out = document.querySelector('.work__readout');
+  var idle = out.textContent;
+  function show(e) { var c = e.target.closest('a.work-grid__cell'); if (!c) return; out.textContent = c.dataset.label; out.classList.add('is-on'); }
+  function hide() { out.textContent = idle; out.classList.remove('is-on'); }
+  grid.addEventListener('mouseover', show);
+  grid.addEventListener('focusin', show);
+  grid.addEventListener('mouseleave', hide);
+  grid.addEventListener('focusout', hide);
+})();

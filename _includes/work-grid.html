@@ -1,0 +1,27 @@
+{% comment %} Body-of-work grid: one square per film (from _projects/) and per portrait series (from _series/), coloured by _data/work.yml {% endcomment %}
+{% assign projects = site.projects | sort: "order" %}
+{% assign series = site.series | sort: "order" %}
+{% capture cells %}{% assign total = 0 %}{% for cat in site.data.work.categories %}{% if cat.key == "portrait" %}{% for s in series %}{% assign total = total | plus: 1 %}<a class="work-grid__cell" href="{{ s.url | relative_url }}" style="--c:{{ cat.color }}" aria-label="{{ s.title | escape }}, {{ cat.label | downcase }}" data-label="{{ s.title | escape }} · {{ s.photos.size }} photographs"></a>{% endfor %}{% else %}{% for p in projects %}{% if p.category == cat.key %}{% for v in p.videos %}{% assign total = total | plus: 1 %}<a class="work-grid__cell" href="{{ p.url | relative_url }}" style="--c:{{ cat.color }}" aria-label="{{ v.title | escape }}, {{ cat.label | downcase }}" data-label="{{ v.title | escape }} · {{ p.title | escape }}"></a>{% endfor %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture %}
+{% comment %} Pad with empty squares so the grid is a full rectangle at 20, 10 and 8 columns (all divide 40) {% endcomment %}
+{% assign spare = site.data.work.spare | default: 0 %}{% assign rem = total | plus: spare | modulo: 40 %}{% if rem > 0 %}{% assign spare = spare | plus: 40 | minus: rem %}{% endif %}
+<section class="work" aria-labelledby="work-title">
+  <div class="selected__head">
+    <h2 class="section-title" id="work-title">Body of <i>Work</i></h2>
+    <p class="work__total"><i>{{ total }}</i> pieces so far</p>
+  </div>
+  <div class="work__body">
+    <ul class="work__legend">
+      {% for cat in site.data.work.categories %}
+      {% assign n = 0 %}
+      {% if cat.key == "portrait" %}{% assign n = series.size %}{% else %}{% for p in projects %}{% if p.category == cat.key %}{% assign n = n | plus: p.videos.size %}{% endif %}{% endfor %}{% endif %}
+      {% if n > 0 %}<li style="--c:{{ cat.color }}"><span class="work__swatch" aria-hidden="true"></span>{{ cat.label }} <b>{{ n }}</b></li>{% endif %}
+      {% endfor %}
+    </ul>
+    <div>
+      <nav class="work-grid reveal" aria-label="Every piece of work, one square each">
+        {{ cells }}{% for i in (1..spare) %}<span class="work-grid__cell work-grid__cell--empty" aria-hidden="true"></span>{% endfor %}
+      </nav>
+      <p class="work__readout" aria-hidden="true">Point at a square to see the piece.</p>
+    </div>
+  </div>
+</section>

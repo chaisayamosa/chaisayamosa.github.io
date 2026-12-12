@@ -1,5 +1,6 @@
 ---
 title: Swiggy Instamart
+category: brand
 order: 7
 size: large
 cover: /assets/img/films/swiggy-instamart.jpg

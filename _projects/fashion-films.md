@@ -1,5 +1,6 @@
 ---
 title: Fashion Films
+category: fashion
 order: 1
 size: large
 cover: /assets/img/films/fashion-films.jpg
