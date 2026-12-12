@@ -1,0 +1,22 @@
+# The "Body of work" grid on the home page.
+# Every film in _projects/ and every portrait series in _series/ is one square.
+# A film project picks its colour with `category:` (one of the keys below);
+# portrait series are always `portrait`. Order here = order in the grid and legend.
+categories:
+  - key: fashion
+    label: Fashion films
+    color: "#d13400"
+  - key: brand
+    label: Brand films
+    color: "#111111"
+  - key: event
+    label: Event films
+    color: "#6b7f92"
+  - key: wedding
+    label: Wedding films
+    color: "#e39a86"
+  - key: portrait
+    label: Portrait shoots
+    color: "#c8a46a"
+# At least this many empty dotted squares follow the work (more are added to square off the grid).
+spare: 5

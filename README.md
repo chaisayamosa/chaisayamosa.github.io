@@ -22,6 +22,7 @@ Live at **https://chaisayamosa.github.io**.
 ```yaml
 ---
 title: Brand Name
+category: brand       # colour in the home "Body of work" grid: fashion | brand | event | wedding (see _data/work.yml)
 order: 10            # position in the Films grid (lower = earlier)
 size: large          # optional: makes the tile 2x2 in the grid
 cover: /assets/img/films/<name>.jpg
@@ -45,6 +46,10 @@ Optional short write-up about the project (Markdown).
 That's it: the tile and the page appear on the next push.
 
 Keep big videos on Vimeo/YouTube — GitHub rejects files over 100 MB and Pages sites should stay under 1 GB.
+
+## Body of work grid (home page)
+
+Every film in `_projects/` and every portrait series in `_series/` is one square, so the grid and its counts update by themselves when you add work. Category names and colours live in `_data/work.yml`; add a new category there, then use its `key` as `category:` in a project.
 
 ## Add portraits
 

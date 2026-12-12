@@ -1,5 +1,6 @@
 ---
 title: Riivara
+category: brand
 order: 8
 size: large
 cover: /assets/img/films/riivara.jpg
