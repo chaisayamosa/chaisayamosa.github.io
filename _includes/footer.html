@@ -1,11 +1,12 @@
 <footer class="site-footer">
   <div class="site-footer__brand">
-    <p class="site-footer__quote">giving life to unnoticed things</p>
+    <p class="site-footer__quote reveal">giving life to <em>unnoticed</em> things</p>
   </div>
   {% assign caricature = site.static_files | where: "path", "/assets/img/site/caricature.png" | first %}
   {% if caricature %}
-  <div class="site-footer__me">
-    <span class="site-footer__ring" aria-hidden="true"></span>
+  <div class="site-footer__me reveal">
+    <span class="site-footer__rec" aria-hidden="true">REC</span>
+    <span class="site-footer__shadow" aria-hidden="true"></span>
     <img class="site-footer__caricature" src="{{ '/assets/img/site/caricature.png' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Caricature of Sayam" loading="lazy">
   </div>
   {% else %}
