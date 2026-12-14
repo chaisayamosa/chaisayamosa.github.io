@@ -46,9 +46,9 @@ That's it: the tile and the page appear on the next push.
 
 Keep big videos on Vimeo/YouTube — GitHub rejects files over 100 MB and Pages sites should stay under 1 GB.
 
-## Project boxes (home page)
+## Project steps (home page)
 
-The small boxes scattered at the bottom left of the home hero are one box per project: each file in `_projects/` and then `_series/`. They take fixed spots listed in the include, so the layout stays the same between visits. Adding a project adds a box; hovering a box shows its title. Markup lives in `_includes/project-boxes.html`.
+The small squares climbing in steps at the bottom left of the home hero are one square per project: each file in `_projects/` and then `_series/`. Adding a project adds the next square. Older squares are fainter and the newest is brightest, and hovering a square shows its title. Markup lives in `_includes/project-boxes.html`.
 
 ## Add portraits
 
