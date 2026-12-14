@@ -1,12 +1,20 @@
 <footer class="site-footer">
   <div class="site-footer__brand">
-    <a href="{{ site.contact.instagram }}" target="_blank" rel="noopener">chai<b>Sayam</b>osa</a>
+    <p class="site-footer__quote">giving life to unnoticed things</p>
   </div>
+  {% assign caricature = site.static_files | where: "path", "/assets/img/site/caricature.png" | first %}
+  {% if caricature %}
+  <div class="site-footer__me">
+    <span class="site-footer__ring" aria-hidden="true"></span>
+    <img class="site-footer__caricature" src="{{ '/assets/img/site/caricature.png' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Caricature of Sayam" loading="lazy">
+  </div>
+  {% else %}
   <div class="site-footer__star" aria-hidden="true">
     <svg viewBox="-100 -100 200 200" class="star">
       {% for i in (0..13) %}{% assign deg = i | times: 25.714 %}<rect x="4" y="-8" width="{% cycle 88, 72, 94, 66, 84, 78, 92 %}" height="16" rx="2" transform="rotate({{ deg }})"/>{% endfor %}
     </svg>
   </div>
+  {% endif %}
   <div class="site-footer__bottom">
     <div class="site-footer__social">
       <a href="{{ site.contact.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% include icons.html name="instagram" %}</a>
