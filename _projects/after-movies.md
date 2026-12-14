@@ -1,6 +1,5 @@
 ---
 title: After-movies
-category: event
 order: 2
 cover: /assets/img/films/after-movies.jpg
 videos:

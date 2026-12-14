@@ -1,6 +1,5 @@
 ---
 title: ELLE
-category: brand
 order: 4
 cover: /assets/img/films/elle.jpg
 videos:

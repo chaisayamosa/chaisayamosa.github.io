@@ -1,6 +1,5 @@
 ---
 title: 20.02.26 | Lily x Abhishek
-category: wedding
 order: 9
 size: large
 cover: /assets/img/films/lily-x-abhishek.jpg

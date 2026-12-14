@@ -1,6 +1,5 @@
 ---
 title: Croma x Apple
-category: brand
 order: 5
 cover: /assets/img/films/croma-x-apple.jpg
 videos:
