@@ -1,0 +1,11 @@
+{% comment %}
+  Project boxes on the home hero: one box per project, filled from the bottom left.
+  Film projects (_projects/) come first, then portrait series (_series/). Adding a project adds a box.
+  Hovering or focusing a box shows the project's title.
+{% endcomment %}
+{% assign films = site.projects | sort: "order" %}
+{% assign series = site.series | sort: "order" %}
+<nav class="hero__boxes" aria-label="Projects">
+  {% for p in films %}<a class="hero__box" href="{{ p.url | relative_url }}"><span>{{ p.title }}</span></a>{% endfor %}
+  {% for p in series %}<a class="hero__box" href="{{ p.url | relative_url }}"><span>{{ p.title }}</span></a>{% endfor %}
+</nav>

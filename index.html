@@ -9,18 +9,15 @@ body_class: home
     <img class="hero__img" src="{{ '/assets/img/site/hero.jpg' | relative_url }}" alt="A woman in a white satin gown sitting on a dark horse at the beach" width="2400" height="1600" fetchpriority="high">
   </picture>
   <h1 class="hero__title"><a href="{{ site.contact.instagram }}" target="_blank" rel="noopener"><span class="rise"><i>chai</i></span><span class="rise" style="--d:.12s">Sayam</span><span class="rise" style="--d:.24s"><i>osa</i></span></a></h1>
+  {% include project-boxes.html %}
   <p class="hero__note rise" style="--d:.5s">Some of these are low quality because my hard drive chose corruption.</p>
 </section>
 
 <section class="services" aria-labelledby="services-title">
-  {% include project-panel.html set="films" %}
-  <div class="services__text">
-    <h2 class="section-title" id="services-title">Creative <i>Services</i></h2>
-    <ul class="services__list">
-      {% for s in site.services %}<li>{{ s }}</li>{% endfor %}
-    </ul>
-  </div>
-  {% include project-panel.html set="portraits" %}
+  <h2 class="section-title" id="services-title">Creative <i>Services</i></h2>
+  <ul class="services__list">
+    {% for s in site.services %}<li>{{ s }}</li>{% endfor %}
+  </ul>
 </section>
 
 <div class="marquee" aria-label="Clients and collaborators">
