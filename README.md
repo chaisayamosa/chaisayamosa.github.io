@@ -48,7 +48,7 @@ Keep big videos on Vimeo/YouTube — GitHub rejects files over 100 MB and Pages 
 
 ## Project boxes (home page)
 
-The small dashed boxes at the bottom left of the home hero are one box per project: each file in `_projects/` and then `_series/`. Adding a project adds a box; hovering a box shows its title. Markup lives in `_includes/project-boxes.html`.
+The small boxes scattered at the bottom left of the home hero are one box per project: each file in `_projects/` and then `_series/`. They take fixed spots listed in the include, so the layout stays the same between visits. Adding a project adds a box; hovering a box shows its title. Markup lives in `_includes/project-boxes.html`.
 
 ## Add portraits
 
