@@ -46,9 +46,9 @@ That's it: the tile and the page appear on the next push.
 
 Keep big videos on Vimeo/YouTube — GitHub rejects files over 100 MB and Pages sites should stay under 1 GB.
 
-## Project panel (home page)
+## Project grid (home page)
 
-The dashed grid panel under the hero has one box per project: each file in `_projects/` and `_series/`. Boxes grow with the number of films or photos, so adding a project adds a box by itself. Layout lives in `_includes/project-panel.html`.
+The dashed grids beside "Creative Services" on the home page have one box per project (films on the left, portrait series on the right): each file in `_projects/` and `_series/`. Boxes grow with the number of films or photos, so adding a project adds a box by itself. Layout lives in `_includes/project-panel.html`.
 
 ## Add portraits
 
