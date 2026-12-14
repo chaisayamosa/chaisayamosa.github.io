@@ -177,9 +177,9 @@ i { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .star { width: min(320px, 60vw); fill: var(--accent); animation: spin 24s linear infinite; filter: drop-shadow(0 6px 10px rgba(120,30,0,.25)); }
 @keyframes spin { to { transform: rotate(360deg); } }
 /* Caricature: gentle float + sway, dashed ring spinning behind, wave on hover */
-.site-footer__me { position: relative; display: grid; place-items: center; width: min(340px, 64vw); aspect-ratio: 1; margin: 24px auto 56px; }
+.site-footer__me { position: relative; display: grid; place-items: center; width: min(400px, 76vw); aspect-ratio: 1; margin: 24px auto 56px; }
 .site-footer__ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--accent); opacity: .7; animation: spin 30s linear infinite; }
-.site-footer__caricature { position: relative; width: 82%; height: auto; transform-origin: 50% 90%; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(0,0,0,.18)); }
+.site-footer__caricature { position: absolute; top: 6%; left: 0; right: 0; margin: 0 auto; height: 86%; width: auto; transform-origin: 50% 90%; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(0,0,0,.18)); }
 .site-footer__me:hover .site-footer__caricature { animation: wave .9s ease-in-out, float 5s ease-in-out .9s infinite; }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
 @keyframes wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg) scale(1.04); } 50% { transform: rotate(6deg) scale(1.04); } 75% { transform: rotate(-3deg); } }
